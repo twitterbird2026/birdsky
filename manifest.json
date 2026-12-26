@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Birdsky",
+  "version": "1.0.0",
+  "description": "Makes Bluesky look like Twitter.",
+  "icons": {"48": "icons/48.png", "128": "icons/128.png"},
+  "content_scripts": [
+     {
+      "matches": ["https://bsky.app/*"],
+      "js": ["content/breakpoints.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://bsky.app/*"],
+      "js": ["content/data.js", "content/content.js"],
+      "css": ["content/layout.css"],
+      "run_at": "document_start"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "bsky@twitter.run.place",
+      "strict_min_version": "128.0",
+      "data_collection_permissions": {"required": ["none"]}
+    }
+  }
+}
